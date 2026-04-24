@@ -1,0 +1,15 @@
+# Cursor Hooks 配置（由插件自动生成，不应提交到版本控制）
+.cursor/hooks
+.cursor/hooks.json
+
+# Dependencies & build
+node_modules/
+out/
+dist/
+release/
+*.local
+
+# OS & logs
+.DS_Store
+*.log
+npm-debug.log*

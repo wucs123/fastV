@@ -1,0 +1,29 @@
+appId: com.fastv.app
+productName: FastV
+directories:
+  buildResources: build
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.*'
+  - '!{.eslintignore,.eslintrc.cjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+extraResources:
+  - from: resources/sing-box
+    to: sing-box
+    filter:
+      - '**/*'
+mac:
+  target:
+    - dmg
+    - zip
+  minimumSystemVersion: '11.0'
+  entitlementsInherit: build/entitlements.mac.plist
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  category: public.app-category.utilities
+  icon: build/icon.icns
+  extendInfo:
+    LSUIElement: false
+dmg:
+  artifactName: ${name}-${version}-mac.${ext}

@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  html.theme-light ::-webkit-scrollbar-thumb {
+    background: rgba(15, 23, 42, 0.2);
+  }
+
+  html.theme-light ::-webkit-scrollbar-thumb:hover {
+    background: rgba(15, 23, 42, 0.35);
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-dark-900/80 backdrop-blur-sm rounded-2xl border border-white/10;
+  }
+
+  .btn-primary {
+    @apply bg-accent hover:bg-accent-dark text-white font-medium px-4 py-2 rounded-xl
+           transition-all duration-200 active:scale-95 disabled:opacity-80 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-white/5 hover:bg-white/10 text-white font-medium px-4 py-2 rounded-xl
+           transition-all duration-200 active:scale-95 border border-white/5;
+  }
+
+  .input-field {
+    @apply bg-dark-900/80 border border-white/10 rounded-xl px-4 py-2.5 text-white
+           placeholder-white/70 focus:outline-none focus:border-accent/50 focus:ring-1
+           focus:ring-accent/20 transition-all duration-200;
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 40px rgba(99, 102, 241, 0.15), 0 0 80px rgba(99, 102, 241, 0.05);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 40px rgba(34, 197, 94, 0.15), 0 0 80px rgba(34, 197, 94, 0.05);
+  }
+
+  /**
+   * 高亮模式：显式浅色画布（避免仅靠 filter 在 Electron 下背景仍发黑）
+   * @AIGenerated
+   */
+  html.theme-light {
+    color-scheme: light;
+  }
+
+  html.theme-light #root {
+    min-height: 100vh;
+    background-color: rgb(241 245 249);
+  }
+
+  html.theme-light .card {
+    @apply bg-white/90 border-slate-200 text-slate-800 shadow-sm;
+  }
+
+  html.theme-light .btn-secondary {
+    @apply bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-200;
+  }
+
+  html.theme-light .input-field {
+    @apply bg-white border-slate-200 text-slate-900 placeholder-slate-400;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-light to-purple-400 bg-clip-text text-transparent;
+  }
+}
